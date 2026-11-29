@@ -25,6 +25,8 @@ CASES = [
     ("request-claude-resolve.sh", ["PR_NUM"]),
     # template-sync.sh requires GITHUB_OUTPUT
     ("template-sync.sh", ["GITHUB_OUTPUT"]),
+    # merge-bot-arm.sh runs with the App's token, so a dropped var must fail loud
+    ("merge-bot-arm.sh", ["GH_REPO", "PR_NUMBER", "BOT_LOGIN", "EVENT_ACTION"]),
 ]
 
 
