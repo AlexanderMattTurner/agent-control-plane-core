@@ -12,6 +12,10 @@ the prose from the release's commits.
 
 ## Unreleased
 
+## [0.15.11] - 2026-11-29
+
+No user-visible changes.
+
 ## [0.15.10] - 2026-11-22
 
 ### Fixed
