@@ -401,6 +401,37 @@ for (const {
   });
 }
 
+test("a release the model finds nothing user-visible in still gets a dated changelog entry", () => {
+  const { dir, binDir } = makeReleaseSandbox();
+  const response = JSON.stringify({
+    content: [{ type: "tool_use", input: { changelog_section: "" } }],
+  });
+  // Answers the Messages API call: body to curl's `-o` file, status to stdout.
+  writeFileSync(
+    join(binDir, "curl"),
+    `#!/usr/bin/env bash
+while (($#)); do
+  if [[ "$1" == -o ]]; then printf '%s' '${response}' >"$2"; fi
+  shift
+done
+printf 200
+`,
+  );
+  chmodSync(join(binDir, "curl"), 0o755);
+  try {
+    const { stderr } = runScript(dir, binDir, {
+      CLAUDE_CODE_OAUTH_TOKEN: "stub",
+    });
+    assert.match(stderr, /Using Claude-drafted changelog body/);
+    assert.match(
+      readFileSync(join(dir, "CHANGELOG.md"), "utf8"),
+      /^## \[5\.1\.0\] - \d{4}-\d{2}-\d{2}\n\nNo user-visible changes\.$/m,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 // --- Losing a race with a second publisher is a no-op, not an alert ---------
 // A repo that runs two release workflows on the default branch has both compute
 // the same version from the same commits. The loser must recognize that and stop
