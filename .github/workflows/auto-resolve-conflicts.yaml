@@ -113,7 +113,7 @@ jobs:
           sparse-checkout-cone-mode: false
       # run-with-pyyaml.sh fetches PyYAML through uv. No cache: this job holds
       # credentials, and a cache another run wrote is input it never reviewed.
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
       - name: Read the resolver pin
@@ -220,7 +220,7 @@ jobs:
       issues: write # `gh label create` for auto-resolve-blocked rides the issues API
       statuses: write # the per-head attempt mark is a commit status
       actions: write # `land` re-dispatches the resolver after a lost race
-    uses: AlexanderMattTurner/agent-resolve-merge-conflicts/.github/workflows/auto-resolve.yaml@003d48685040968390123f189684ec7c8bd48993 # v1.43.2
+    uses: AlexanderMattTurner/agent-resolve-merge-conflicts/.github/workflows/auto-resolve.yaml@31e1594660d3d278c4c4d01906f09849bae7bff3 # v1.48.13
     with:
       pr: ${{ matrix.pr.number }}
       resolver-repository: ${{ needs.discover.outputs.resolver-repository }}
